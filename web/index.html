@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sec-password-cracker — Credential Entropy &amp; KDF Resilience Auditor | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 7 — Security &amp; Crypto (Java 25 + TeaVM)</div>
+      <h1>sec-password-cracker</h1>
+      <p class="subtitle">Defensive credential entropy analyzer and RFC 2898 PBKDF2-HMAC-SHA256 key-stretching auditor evaluating pattern penalties and OWASP/NIST KDF cost-factor mitigations in TeaVM Java.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting TeaVM Java Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Candidate Passphrase &amp; KDF Stretch</span>
+        <span>NIST SP 800-63B / PBKDF2</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="passphrase">High-Entropy Passphrase</button>
+        <button type="button" data-preset="moderate">Moderate Mixed Token</button>
+        <button type="button" data-preset="weak">Weak Dictionary + Sequence</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="candInput">Synthetic Credential Sample (Evaluated Locally in Browser)</label>
+          <input id="candInput" type="text" value="correct-horse-battery-staple-2026!" />
+        </div>
+        <div class="field-group">
+          <label for="iterInput">Live PBKDF2-SHA256 Demo Rounds</label>
+          <select id="iterInput">
+            <option value="2048">2,048 Rounds</option>
+            <option value="8192" selected>8,192 Rounds</option>
+            <option value="20000">20,000 Rounds</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="evalBtn" type="button" class="btn-primary">Audit Entropy &amp; Derive PBKDF2 Key</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Resilience Report &amp; KDF Recommendations</span>
+        <span id="tierBadge">Idle</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for TeaVM AOT Java runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Resilience Tier</div>
+          <div id="mTier" class="metric-val">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Effective Bits</div>
+          <div id="mBits" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Alphabet Radix</div>
+          <div id="mRadix" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/sec-password-cracker">github.com/jmjlabs/sec-password-cracker</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./teavm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
